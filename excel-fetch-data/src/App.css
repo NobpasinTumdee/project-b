@@ -1,0 +1,296 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Global Styling --- */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f7fa;
+  /* สีพื้นหลังเทาอ่อน */
+  color: #333;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ใช้สำหรับ container หลัก */
+.main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- Header --- */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 16px;
+}
+
+.main-header h1 {
+  font-size: 2.25rem;
+  /* 36px */
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  background-color: #e6fffa;
+  /* เขียวอ่อน */
+  color: #2c7a7b;
+  /* เขียวเข้ม */
+  padding: 8px 16px;
+  border-radius: 9999px;
+  /* ทรงแคปซูล */
+  font-weight: 600;
+}
+
+.live-indicator .dot {
+  width: 10px;
+  height: 10px;
+  background-color: #38b2ac;
+  /* เขียว */
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+/* --- Stats Grid (ส่วนบน ซ้าย-ขวา) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  /* กล่องซ้าย 1 ส่วน, กล่องขวา 2 ส่วน */
+  gap: 24px;
+}
+
+/* การ์ดสี่เหลี่ยม (ใช้ร่วมกัน) */
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+  font-size: 0.875rem;
+  /* 14px */
+  font-weight: 600;
+  color: #a0aec0;
+  /* เทา */
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* กล่องซ้าย (นับจำนวน) */
+.count-card .count {
+  font-size: 4.5rem;
+  /* 72px */
+  font-weight: 700;
+  color: #4a5568;
+  line-height: 1;
+}
+
+.count-card p {
+  font-size: 1.25rem;
+  /* 20px */
+  color: #718096;
+  margin: 0;
+}
+
+/* กล่องขวา (ข้อมูลล่าสุด) */
+.profile-card .profile-details {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.avatar-placeholder {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  /* สี Gradient สวยๆ */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  /* 36px */
+  font-weight: 700;
+}
+
+.profile-info h4 {
+  font-size: 1.5rem;
+  /* 24px */
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 4px 0;
+}
+
+.profile-info p {
+  font-size: 1rem;
+  /* 16px */
+  color: #718096;
+  margin: 0;
+}
+
+.profile-info .gid {
+  display: inline-block;
+  font-size: 0.875rem;
+  /* 14px */
+  font-weight: 500;
+  color: #4a5568;
+  background-color: #edf2f7;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+/* --- Table Container (ส่วนตาราง) --- */
+.table-container {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.table-container h2 {
+  font-size: 1.5rem;
+  /* 24px */
+  font-weight: 600;
+  color: #2d3748;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.loading-text {
+  color: #718096;
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ทำให้ตารางเลื่อนซ้าย-ขวาได้ ถ้าข้อมูลล้น */
+.table-scroll-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* เส้นตารางแบบเดี่ยว */
+  min-width: 600px;
+  /* กันตารางบีบตัวเกินไป */
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #edf2f7;
+  /* เส้นคั่นบางๆ */
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 0.75rem;
+  /* 12px */
+  font-weight: 700;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: #fcfcfd;
+}
+
+.data-table tbody tr {
+  transition: background-color 0.15s ease-in-out;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f7fafc;
+  /* สีพื้นหลังตอน hover */
+}
+
+.data-table tbody td {
+  font-size: 0.875rem;
+  /* 14px */
+  color: #4a5568;
+  font-weight: 500;
+}
+
+/* --- Responsive (สำหรับมือถือ) --- */
+@media (max-width: 900px) {
+  .stats-grid {
+    /* เปลี่ยนเป็น 1 คอลัมน์ (เรียงบน-ล่าง) */
+    grid-template-columns: 1fr;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    padding: 16px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .profile-card .profile-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .avatar-placeholder {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+
+  .count-card .count {
+    font-size: 3.5rem;
+    /* 56px */
+  }
+
+  .main-header h1 {
+    font-size: 1.75rem;
+    /* 28px */
+  }
+}
+
+/* --- Animation --- */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
