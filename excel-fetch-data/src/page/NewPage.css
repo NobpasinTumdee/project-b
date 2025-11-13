@@ -1,0 +1,178 @@
+.hours-container {
+    font-family: "Kanit", sans-serif;
+    width: 100%;
+    height: 100vh;
+    padding: 2% 0 5%;
+    background: linear-gradient(148deg, #f2e8d5 0%, #82663e 66%, #1c1010 100%);
+}
+
+.hours-title {
+    text-align: center;
+    font-size: 50px;
+}
+
+.hours-subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hours-content {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    gap: 50px;
+    width: 90%;
+    height: 70%;
+    padding: 2.5%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+}
+
+.hours-subheading {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.hours-box-left {
+    text-align: center;
+    width: 30%;
+    height: 100%;
+}
+
+.hours-box-left img {
+    width: 300px;
+}
+
+.hours-box-right {
+    text-align: center;
+    width: 70%;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.hours-avatars-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+    max-height: 90%;
+    overflow-y: scroll;
+}
+
+.hours-avatar-box .profile {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #82663e;
+}
+
+.hours-avatar-box .reward {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    z-index: 1;
+    transform: translate(-20px, 10px);
+}
+
+
+.hours-rewards {
+    display: block;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 10% auto;
+}
+
+
+.hours-reward-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.hours-reward-item {
+    text-align: center;
+}
+
+.hours-reward-item img {
+    width: 100px;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+
+
+
+.hours-table {
+    border-collapse: collapse;
+    background-color: transparent;
+
+    width: 90%;
+    padding: 2.5%;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.hours-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hours-table th,
+.hours-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+
+
+
+
+
+.hours-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #fff;
+}
+
+@media (max-width: 1000px) {
+    .hours-content {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hours-box-left,
+    .hours-box-right {
+        width: 100%;
+    }
+
+    .hours-box-left img {
+        width: 100%;
+        max-width: 300px;
+    }
+
+
+
+    .hours-avatar-box .profile {
+        width: 50px;
+        height: 50px;
+    }
+
+    .hours-avatar-box .reward {
+        width: 30px;
+        height: 30px;
+        object-fit: cover;
+        z-index: 1;
+        transform: translate(-20px, 10px);
+    }
+
+}

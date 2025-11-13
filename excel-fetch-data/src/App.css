@@ -3,6 +3,11 @@
   padding: 0;
 }
 
+*::selection {
+  background-color: #d6b990;
+  color: #000;
+}
+
 /* --- Global Styling --- */
 body {
   font-family: 'Inter', sans-serif;
